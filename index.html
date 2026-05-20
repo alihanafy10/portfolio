@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="بورتفوليو احترافي جداً لعرض المهارات، بيع التراخيص البرمجية، الاشتراك في أنظمة الـ SaaS، وطلب المشاريع البرمجية المخصصة.">
+  <title>Ali Hanafy | Portfolio & Projects Marketplace</title>
+  
+  <!-- Google Fonts: Cairo for Arabic, Outfit for English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Custom Magnetic Cursor -->
+  <div class="custom-cursor" id="custom-cursor"></div>
+  <div class="custom-cursor-dot" id="custom-cursor-dot"></div>
+
+  <!-- Ambient Glowing Background Blobs -->
+  <div class="bg-blobs-container">
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+  </div>
+
+  <!-- Interactive Particles Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <nav class="glass-nav">
+    <div class="nav-container">
+      <a href="#" class="logo-link">
+        <span class="logo-text">&lt;ALI.DEV /&gt;</span>
+      </a>
+
+      <!-- Desktop Menu Links -->
+      <ul class="nav-links">
+        <li><a href="#hero" data-trans="navHome">الرئيسية</a></li>
+        <li><a href="#about" data-trans="navAbout">من أنا</a></li>
+        <li><a href="#skills" data-trans="navSkills">مهاراتي</a></li>
+        <li><a href="#projects" data-trans="navProjects">مشاريعي</a></li>
+        <li><a href="#idea" data-trans="navIdea">اطلب فكرتك</a></li>
+        <li><a href="#contact" data-trans="navContact">اتصل بي</a></li>
+      </ul>
+
+      <!-- Controls (Theme & Language) -->
+      <div class="nav-controls">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="control-btn" aria-label="Toggle Theme">
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Language Toggle -->
+        <button id="lang-toggle" class="control-btn lang-btn">
+          <span>EN</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" class="control-btn menu-btn" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line class="line-top" x1="3" y1="12" x2="21" y2="12"></line>
+            <line class="line-mid" x1="3" y1="6" x2="21" y2="6"></line>
+            <line class="line-bot" x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Dropdown Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <ul class="mobile-nav-links">
+      <li><a href="#hero" data-trans="navHome">الرئيسية</a></li>
+      <li><a href="#about" data-trans="navAbout">من أنا</a></li>
+      <li><a href="#skills" data-trans="navSkills">مهاراتي</a></li>
+      <li><a href="#projects" data-trans="navProjects">مشاريعي</a></li>
+      <li><a href="#idea" data-trans="navIdea">اطلب فكرتك</a></li>
+      <li><a href="#contact" data-trans="navContact">اتصل بي</a></li>
+    </ul>
+  </div>
+
+  <main class="main-wrapper">
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section active-reveal">
+      <div class="hero-content">
+        <h1 class="hero-headline">
+          <span class="reveal-text" data-trans="heroTitle">ابتكار تحف رقمية</span>
+          <span class="gradient-text reveal-text-delay" data-trans="heroSubtitle">عالية الأداء والسرعة</span>
+        </h1>
+        <p class="hero-description reveal-desc" data-trans="heroDesc">
+          أقوم ببناء منصات SaaS سريعة ومتجاوبة، وتطبيقات ويب مخصصة، وحلول رقمية تفاعلية مصممة خصيصاً للارتقاء بأعمالك إلى آفاق جديدة.
+        </p>
+        <div class="hero-actions reveal-actions">
+          <a href="#projects" class="btn btn-primary magnetic-btn" data-trans="heroCTA1">تصفح المشاريع</a>
+          <a href="#idea" class="btn btn-secondary magnetic-btn" data-trans="heroCTA2">اطلب تطبيقك المخصص</a>
+        </div>
+      </div>
+      
+      <!-- Visual Element: Floating Abstract Core -->
+      <div class="hero-graphic-container">
+        <div class="glowing-core"></div>
+        <div class="orbiting-ring ring-1"></div>
+        <div class="orbiting-ring ring-2"></div>
+        <div class="orbiting-ring ring-3"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about-section scroll-reveal">
+      <div class="section-header">
+        <h2 class="section-title" data-trans="aboutTitle">من أنا</h2>
+        <p class="section-subtitle" data-trans="aboutSubtitle">من يقف خلف الكود؟</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card glass-card">
+          <div class="card-glow"></div>
+          <div class="about-bio-header">
+            <div class="avatar-glow">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <div>
+              <h3 id="profile-name">علي حنفي</h3>
+              <p class="bio-subtitle" id="profile-title">مهندس برمجيات متكامل وخبير SaaS</p>
+              <p class="bio-location" id="profile-location">مصر / عن بعد</p>
+            </div>
+          </div>
+          <p class="about-text" data-trans="aboutText1">
+            أنا مهندس برمجيات متكامل (Full-Stack) شغوف، أمتلك سنوات من الخبرة في بناء التطبيقات القابلة للتوسع، ومنتجات الـ SaaS، وأنظمة الإدارة في الوقت الفعلي (Real-time). متفرغ لتحويل المشاكل البرمجية المعقدة إلى حلول برمجية أنيقة وسهلة الاستخدام.
+          </p>
+          <p class="about-text" data-trans="aboutText2">
+            سواء كنت بحاجة إلى نظام SaaS جاهز لإدارة أعمالك، أو متجر إلكتروني متكامل مخصص، أو ترغب في تحويل فكرة فريدة إلى حقيقة، فأنا هنا لمساعدتك في بنائها بأعلى جودة وأفضل أداء وكود نظيف.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="skills-section scroll-reveal">
+      <div class="section-header">
+        <h2 class="section-title" data-trans="skillsTitle">ترسانتي التقنية</h2>
+        <p class="section-subtitle" data-trans="skillsSubtitle">التقنيات التي أتقنها لتحويل أفكارك إلى واقع ملموس</p>
+      </div>
+      <div class="skills-grid" id="skills-container">
+        <!-- Dynamically Populated Skills Categories -->
+      </div>
+    </section>
+
+    <!-- PROJECTS MARKETPLACE SECTION -->
+    <section id="projects" class="projects-section scroll-reveal">
+      <div class="section-header">
+        <h2 class="section-title" data-trans="projectsTitle">سوق المشاريع</h2>
+        <p class="section-subtitle" data-trans="projectsSubtitle">استكشف البرمجيات الجاهزة للاستخدام، أو اشترك في منصات الـ SaaS، أو اشترِ ترخيصاً مباشراً</p>
+      </div>
+
+      <!-- Filters -->
+      <div class="projects-filters">
+        <button class="filter-btn active" data-filter="all" data-trans="projectFilterAll">كل المشاريع</button>
+        <button class="filter-btn" data-filter="buy" data-trans="projectFilterBuy">تراخيص للشراء</button>
+        <button class="filter-btn" data-filter="saas" data-trans="projectFilterSaaS">اشتراكات (SaaS)</button>
+        <button class="filter-btn" data-filter="free" data-trans="projectFilterFree">نسخ تجريبية</button>
+      </div>
+
+      <!-- Grid -->
+      <div class="projects-grid" id="projects-container">
+        <!-- Dynamically Populated Project Cards -->
+      </div>
+    </section>
+
+    <!-- REQUEST CUSTOM IDEA SECTION -->
+    <section id="idea" class="idea-section scroll-reveal">
+      <div class="section-header">
+        <h2 class="section-title" data-trans="ideaTitle">اطلب مشروعك الخاص</h2>
+        <p class="section-subtitle" data-trans="ideaSubtitle">لديك فكرة مميزة؟ أخبرني بالتفاصيل ودعنا نحولها إلى واقع حقيقي!</p>
+      </div>
+
+      <div class="idea-wrapper">
+        <form class="idea-form glass-card" id="idea-request-form">
+          <div class="card-glow"></div>
+          
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="client-name" data-trans="ideaLabelName">الاسم الكريم</label>
+              <input type="text" id="client-name" required placeholder="محمد أحمد">
+            </div>
+
+            <div class="form-group">
+              <label for="client-contact" data-trans="ideaLabelContact">وسيلة التواصل (إيميل / هاتف)</label>
+              <input type="text" id="client-contact" required placeholder="مثال: mail@example.com أو +9665000000">
+            </div>
+
+            <div class="form-group">
+              <label for="project-type" data-trans="ideaLabelType">تصنيف المشروع</label>
+              <select id="project-type" required>
+                <option value="" disabled selected data-trans="ideaLabelTypeSelect">اختر نوع المشروع...</option>
+                <option value="saas" data-trans="ideaTypeSaaS">نظام إدارة / منصة SaaS</option>
+                <option value="ecommerce" data-trans="ideaTypeEcom">متجر إلكتروني متكامل</option>
+                <option value="custom" data-trans="ideaTypeCustom">تطبيق ويب مخصص</option>
+                <option value="other" data-trans="ideaTypeOther">أخرى / فكرة مبتكرة</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="project-budget" data-trans="ideaLabelBudget">الميزانية المتوقعة ($)</label>
+              <input type="number" id="project-budget" min="50" placeholder="e.g. 500">
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="project-desc" data-trans="ideaLabelDesc">اشرح فكرتك بالتفصيل...</label>
+            <textarea id="project-desc" rows="5" required placeholder="اشرح أهداف المشروع، الميزات المطلوبة، وأي تفاصيل أخرى تساعد على فهم الفكرة..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary magnetic-btn" id="submit-idea-btn">
+              <span data-trans="ideaSubmitBtn">أرسل طلب المشروع</span>
+              <svg class="submit-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact-section scroll-reveal">
+      <div class="section-header">
+        <h2 class="section-title" data-trans="contactTitle">تواصل معي</h2>
+        <p class="section-subtitle" data-trans="contactSubtitle">فلنتحدث عن انطلاقتك الكبرى القادمة</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Direct Action: WhatsApp -->
+        <a href="#" id="contact-whatsapp" class="contact-card glass-card magnetic-btn" target="_blank" rel="noopener">
+          <div class="card-glow"></div>
+          <div class="contact-icon wa-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+          </div>
+          <span class="contact-label" data-trans="contactWhatsApp">دردش عبر واتساب</span>
+        </a>
+
+        <!-- Direct Action: Email -->
+        <a href="#" id="contact-email" class="contact-card glass-card magnetic-btn">
+          <div class="card-glow"></div>
+          <div class="contact-icon mail-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </div>
+          <span class="contact-label" data-trans="contactEmail">أرسل بريداً إلكترونياً</span>
+        </a>
+
+        <!-- Social Action: LinkedIn -->
+        <a href="#" id="contact-linkedin" class="contact-card glass-card magnetic-btn" target="_blank" rel="noopener">
+          <div class="card-glow"></div>
+          <div class="contact-icon li-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </div>
+          <span class="contact-label" data-trans="contactLinkedIn">حساب لينكد إن</span>
+        </a>
+
+        <!-- Social Action: GitHub -->
+        <a href="#" id="contact-github" class="contact-card glass-card magnetic-btn" target="_blank" rel="noopener">
+          <div class="card-glow"></div>
+          <div class="contact-icon gh-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+            </svg>
+          </div>
+          <span class="contact-label" data-trans="contactGithub">حساب جيتهاب</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="glass-footer">
+    <div class="footer-container">
+      <p class="footer-copy">&copy; <span id="current-year">2026</span> <span id="footer-profile-name">Ali Hanafy</span>. <span data-trans="footerRights">جميع الحقوق محفوظة.</span></p>
+      <p class="footer-credits" data-trans="footerCredits">تم التصميم والبرمجة بكل ❤️</p>
+    </div>
+  </footer>
+
+  <!-- DYNAMIC PROJECT DETAIL MODAL -->
+  <div class="modal-overlay" id="project-modal">
+    <div class="modal-card glass-card">
+      <div class="modal-close-btn" id="modal-close">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </div>
+
+      <div class="modal-grid">
+        <!-- Visual/Image Left Side -->
+        <div class="modal-visual">
+          <div class="modal-img-container">
+            <div id="modal-img-placeholder" class="modal-canvas-placeholder">
+              <!-- Inline Animated Project Art (Visualizer) -->
+              <div class="visualizer-grid"></div>
+            </div>
+            <!-- Dynamic project badge -->
+            <span class="modal-badge" id="modal-badge-tag">SaaS</span>
+          </div>
+        </div>
+
+        <!-- Info/Details Right Side -->
+        <div class="modal-details">
+          <h2 class="modal-title" id="modal-project-title">عنوان المشروع</h2>
+          
+          <p class="modal-description" id="modal-project-desc">وصف المشروع بالتفصيل هنا...</p>
+
+          <div class="modal-section-info">
+            <h4 data-trans="projectModalStack">التقنيات المستخدمة</h4>
+            <div class="modal-tags" id="modal-project-stack">
+              <!-- Tags populated dynamically -->
+            </div>
+          </div>
+
+          <div class="modal-section-info">
+            <h4 data-trans="projectModalFeatures">الميزات الأساسية</h4>
+            <ul class="modal-list" id="modal-project-features">
+              <!-- Features populated dynamically -->
+            </ul>
+          </div>
+
+          <div class="modal-purchase-footer">
+            <div class="price-container">
+              <span class="price-label" data-trans="projectModalPrice">التسعير</span>
+              <span class="price-value" id="modal-project-price">$29/month</span>
+            </div>
+            
+            <div class="modal-btns-group">
+              <a href="#" class="btn btn-secondary magnetic-btn" id="modal-demo-btn" target="_blank">
+                <span data-trans="projectCTAUse">زيارة الموقع</span>
+              </a>
+              <a href="#" class="btn btn-primary magnetic-btn" id="modal-action-btn">
+                <span>اشترك الآن</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load Data and Main Script -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
